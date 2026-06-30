@@ -1,0 +1,1920 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NEO - Business Infrastructure Package Estimate Prototype</title>
+    <meta name="description" content="Black and white structural prototype for the NEO website with an embedded package quiz, calculator, and request form.">
+    <style>
+      :root {
+        --black: #000;
+        --white: #fff;
+        --gray-950: #090909;
+        --gray-900: #111;
+        --gray-800: #222;
+        --gray-700: #333;
+        --gray-500: #737373;
+        --gray-300: #d4d4d4;
+        --gray-200: #e5e5e5;
+        --gray-100: #f5f5f5;
+        --max: 1180px;
+        --radius: 8px;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: var(--black);
+        background: var(--white);
+        line-height: 1.5;
+      }
+      a { color: inherit; text-decoration: none; }
+      button, input, select, textarea { font: inherit; }
+      button { cursor: pointer; }
+
+      .shell {
+        width: min(var(--max), calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(255,255,255,.94);
+        border-bottom: 1px solid var(--gray-200);
+        backdrop-filter: blur(10px);
+      }
+      .nav__inner {
+        min-height: 68px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .brand {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        font-weight: 800;
+        letter-spacing: .04em;
+      }
+      .brand span {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--gray-500);
+        letter-spacing: .12em;
+        text-transform: uppercase;
+      }
+      .nav__links {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        color: var(--gray-700);
+        font-size: 14px;
+      }
+      .nav__links a:hover { color: var(--black); }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 0 18px;
+        border: 1px solid var(--black);
+        border-radius: var(--radius);
+        background: var(--white);
+        color: var(--black);
+        font-weight: 700;
+      }
+      .btn--dark {
+        background: var(--black);
+        color: var(--white);
+      }
+      .btn:disabled {
+        opacity: .45;
+        cursor: not-allowed;
+      }
+
+      .section {
+        scroll-margin-top: 82px;
+        padding: 84px 0;
+        border-bottom: 1px solid var(--gray-200);
+      }
+      .section--dark {
+        background: var(--black);
+        color: var(--white);
+        border-bottom-color: var(--gray-800);
+      }
+      .eyebrow {
+        margin: 0 0 14px;
+        color: var(--gray-500);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+      }
+      .section--dark .eyebrow { color: var(--gray-300); }
+      h1, h2, h3, p { margin-top: 0; }
+      h1 {
+        max-width: 860px;
+        margin-bottom: 22px;
+        font-size: clamp(48px, 8vw, 104px);
+        line-height: .94;
+        letter-spacing: -.04em;
+      }
+      h2 {
+        max-width: 760px;
+        margin-bottom: 18px;
+        font-size: clamp(34px, 5vw, 64px);
+        line-height: 1;
+        letter-spacing: -.035em;
+      }
+      h3 {
+        margin-bottom: 10px;
+        font-size: 22px;
+        line-height: 1.1;
+        letter-spacing: -.02em;
+      }
+      .lead {
+        max-width: 700px;
+        color: var(--gray-700);
+        font-size: 20px;
+      }
+      .section--dark .lead { color: var(--gray-300); }
+      .hero {
+        min-height: calc(100vh - 68px);
+        display: grid;
+        align-items: center;
+        padding: 72px 0 52px;
+      }
+      .hero__grid {
+        display: grid;
+        grid-template-columns: minmax(0, 900px) minmax(280px, 1fr);
+        gap: 48px;
+        align-items: end;
+      }
+      .hero__actions {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 32px;
+      }
+      .hero__actions .btn {
+        min-height: 58px;
+        padding: 10px 14px;
+        text-align: center;
+      }
+      .hero__system {
+        border: 1px solid rgba(255,255,255,.52);
+        border-radius: var(--radius);
+        padding: 22px;
+      }
+      .hero__system ul {
+        display: grid;
+        gap: 12px;
+        margin: 18px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .hero__system li {
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid rgba(255,255,255,.22);
+      }
+      .hero__system li:last-child {
+        padding-bottom: 0;
+        border-bottom: 0;
+      }
+      .hero__system span {
+        color: var(--gray-300);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+        align-items: start;
+      }
+      .symptoms {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-top: 36px;
+      }
+      .symptom {
+        min-height: 172px;
+        border: 1px solid var(--black);
+        border-radius: var(--radius);
+        padding: 18px;
+      }
+      .symptom span {
+        display: inline-flex;
+        width: 28px;
+        height: 28px;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 18px;
+        border: 1px solid var(--black);
+        border-radius: 50%;
+        font-size: 12px;
+        font-weight: 800;
+      }
+      .system-map {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1px;
+        margin-top: 34px;
+        background: var(--gray-800);
+        border: 1px solid var(--gray-800);
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+      .system-node {
+        min-height: 188px;
+        padding: 22px;
+        background: var(--white);
+        color: var(--black);
+      }
+      .system-node small {
+        display: block;
+        margin-bottom: 34px;
+        color: var(--gray-500);
+        font-weight: 800;
+        letter-spacing: .12em;
+      }
+      .before-after {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1px;
+        margin-top: 34px;
+        border: 1px solid var(--black);
+        border-radius: var(--radius);
+        background: var(--black);
+        overflow: hidden;
+      }
+      .before-after article {
+        min-height: 360px;
+        padding: 28px;
+        background: var(--white);
+      }
+      .before-after article:last-child {
+        background: var(--black);
+        color: var(--white);
+      }
+      .before-after ul {
+        display: grid;
+        gap: 14px;
+        margin: 28px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .before-after li {
+        padding: 12px 0;
+        border-top: 1px solid var(--gray-200);
+      }
+      .before-after article:last-child li {
+        border-top-color: var(--gray-800);
+      }
+      .proof-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-top: 34px;
+      }
+      .proof-grid article {
+        border-top: 1px solid var(--white);
+        padding-top: 20px;
+      }
+
+      .assessment {
+        background: var(--gray-100);
+      }
+      .tool-shell {
+        margin-top: 34px;
+        border: 1px solid var(--black);
+        border-radius: var(--radius);
+        background: var(--white);
+        overflow: hidden;
+      }
+      .tool-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-bottom: 1px solid var(--black);
+      }
+      .tool-tab {
+        min-height: 64px;
+        border: 0;
+        border-right: 1px solid var(--black);
+        background: var(--white);
+        color: var(--black);
+        font-weight: 900;
+        text-align: center;
+      }
+      .tool-tab:last-child { border-right: 0; }
+      .tool-tab.is-active {
+        background: var(--black);
+        color: var(--white);
+      }
+      .tool-panel {
+        display: none;
+        padding: 24px;
+      }
+      .tool-panel.is-active {
+        display: block;
+      }
+      .assessment__layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 360px;
+        gap: 24px;
+        align-items: start;
+      }
+      .quiz {
+        min-height: 650px;
+        border: 1px solid var(--black);
+        border-radius: var(--radius);
+        background: var(--white);
+        overflow: hidden;
+      }
+      .quiz__top {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 22px;
+        border-bottom: 1px solid var(--gray-200);
+      }
+      .progress {
+        width: 210px;
+        height: 10px;
+        overflow: hidden;
+        border: 1px solid var(--black);
+        border-radius: 999px;
+        background: var(--white);
+      }
+      .progress span {
+        display: block;
+        width: var(--progress, 0%);
+        height: 100%;
+        background: var(--black);
+        transition: width .25s ease;
+      }
+      .quiz__body {
+        padding: 34px;
+      }
+      .quiz__body h3 {
+        max-width: 720px;
+        font-size: clamp(30px, 4vw, 48px);
+      }
+      .quiz__body .hint {
+        max-width: 680px;
+        color: var(--gray-700);
+      }
+      .options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin: 28px 0;
+      }
+      .option {
+        display: flex;
+        align-items: center;
+        min-height: 68px;
+        padding: 16px;
+        border: 1px solid var(--black);
+        border-radius: var(--radius);
+        background: var(--white);
+        text-align: left;
+        font-weight: 700;
+      }
+      .option.is-selected {
+        background: var(--black);
+        color: var(--white);
+      }
+      .slider-wrap {
+        margin: 40px 0;
+      }
+      input[type="range"] {
+        width: 100%;
+        accent-color: var(--black);
+      }
+      .slider-labels {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 12px;
+        color: var(--gray-500);
+        font-size: 14px;
+      }
+      .quiz__actions {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 30px;
+      }
+      .loading {
+        min-height: 420px;
+        display: grid;
+        place-items: center;
+        text-align: center;
+      }
+      .loading__ring {
+        width: 112px;
+        height: 112px;
+        margin: 0 auto 28px;
+        border: 1px solid var(--black);
+        border-top-width: 10px;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+
+      .result-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin: 28px 0;
+      }
+      .score-card {
+        border: 1px solid var(--black);
+        border-radius: var(--radius);
+        padding: 18px;
+      }
+      .score-card strong {
+        display: block;
+        margin-top: 18px;
+        font-size: 42px;
+        line-height: 1;
+      }
+      .bar {
+        height: 10px;
+        margin-top: 14px;
+        border: 1px solid var(--black);
+      }
+      .bar span {
+        display: block;
+        height: 100%;
+        background: var(--black);
+        width: var(--value, 50%);
+      }
+      .recommendations {
+        display: grid;
+        gap: 10px;
+        margin: 24px 0;
+        padding: 0;
+        list-style: none;
+      }
+      .recommendations li {
+        border-left: 4px solid var(--black);
+        padding: 8px 0 8px 14px;
+      }
+
+      .side-panel {
+        position: sticky;
+        top: 92px;
+        border: 1px solid var(--black);
+        border-radius: var(--radius);
+        background: var(--white);
+        padding: 22px;
+      }
+      .side-panel dl {
+        display: grid;
+        gap: 14px;
+        margin: 22px 0 0;
+      }
+      .side-panel div {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--gray-200);
+      }
+      .side-panel dt { color: var(--gray-500); }
+      .side-panel dd {
+        margin: 0;
+        font-weight: 800;
+      }
+
+      .calculator-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 360px;
+        gap: 24px;
+        align-items: start;
+        margin-top: 34px;
+      }
+      .config-panel,
+      .estimate-panel,
+      .form-panel {
+        border: 1px solid var(--black);
+        border-radius: var(--radius);
+        background: var(--white);
+        padding: 22px;
+      }
+      .calc-section {
+        padding-bottom: 26px;
+        margin-bottom: 26px;
+        border-bottom: 1px solid var(--gray-200);
+      }
+      .calc-section:last-child {
+        padding-bottom: 0;
+        margin-bottom: 0;
+        border-bottom: 0;
+      }
+      .calc-section__head {
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        align-items: flex-start;
+        margin-bottom: 18px;
+      }
+      .calc-section__head h3 {
+        margin-bottom: 0;
+      }
+      .field {
+        display: grid;
+        gap: 8px;
+      }
+      .field span,
+      .toggle-card span {
+        color: var(--gray-700);
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .field input,
+      .field select,
+      .field textarea {
+        width: 100%;
+        min-height: 44px;
+        border: 1px solid var(--black);
+        border-radius: var(--radius);
+        padding: 10px 12px;
+        background: var(--white);
+        color: var(--black);
+      }
+      .field textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+      .module-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin: 0;
+      }
+      .toggle-card {
+        display: grid;
+        gap: 10px;
+        min-height: 118px;
+        border: 1px solid var(--black);
+        border-radius: var(--radius);
+        padding: 16px;
+      }
+      .toggle-card input {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--black);
+      }
+      .toggle-card.is-on {
+        background: var(--black);
+        color: var(--white);
+      }
+      .toggle-card.is-on span { color: var(--gray-300); }
+
+      /* Team size slider */
+      .size-grid {
+        display: grid;
+        grid-template-columns: minmax(260px, 1.4fr) repeat(3, minmax(132px, 1fr));
+        gap: 12px;
+      }
+      .slider-field,
+      .number-field {
+        display: grid;
+        gap: 10px;
+        min-height: 112px;
+        margin: 0;
+        padding: 16px;
+        border: 1px solid var(--black);
+        border-radius: var(--radius);
+        background: var(--gray-100);
+      }
+      .slider-field {
+        grid-template-columns: 1fr auto;
+      }
+      .slider-field input {
+        grid-column: 1 / -1;
+      }
+      .slider-field span,
+      .number-field span {
+        color: var(--gray-700);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+      }
+      .slider-field strong {
+        font-size: 34px;
+        line-height: 1;
+      }
+      .number-field input {
+        width: 100%;
+        min-width: 0;
+        height: 46px;
+        border: 1px solid var(--black);
+        border-radius: var(--radius);
+        padding: 0 12px;
+        background: var(--white);
+        color: var(--black);
+        font-size: 24px;
+        font-weight: 800;
+      }
+      .team-slider {
+        flex: 1;
+        accent-color: var(--black);
+        height: 4px;
+        cursor: pointer;
+      }
+
+      .estimate-panel {
+        position: sticky;
+        top: 92px;
+      }
+      .estimate-panel dl {
+        display: grid;
+        gap: 14px;
+        margin: 22px 0;
+      }
+      .estimate-panel div {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--gray-200);
+      }
+      .estimate-panel dt { color: var(--gray-500); }
+      .estimate-panel dd {
+        margin: 0;
+        font-weight: 900;
+      }
+      .estimate-panel .estimate-total {
+        min-height: 76px;
+        border: 1px solid var(--black);
+        border-radius: var(--radius);
+        padding: 16px;
+        background: var(--gray-100);
+      }
+      .estimate-panel .estimate-total dd {
+        font-size: 32px;
+        line-height: 1;
+      }
+      .selected-list {
+        margin: 18px 0 0;
+        padding-left: 18px;
+        color: var(--gray-700);
+      }
+      .form-layout {
+        display: grid;
+        grid-template-columns: .8fr 1.2fr;
+        gap: 24px;
+        align-items: start;
+        margin-top: 34px;
+      }
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .form-grid .wide { grid-column: 1 / -1; }
+      .form-success {
+        display: none;
+        margin-top: 16px;
+        border: 1px solid var(--black);
+        border-radius: var(--radius);
+        padding: 14px;
+        font-weight: 800;
+      }
+      .form-success.is-on { display: block; }
+      .recommendation-box {
+        margin: 22px 0;
+        border: 1px solid var(--black);
+        border-radius: var(--radius);
+        padding: 18px;
+        background: var(--gray-100);
+      }
+      .recommendation-box h3 {
+        margin-bottom: 8px;
+      }
+      .outlook-panel {
+        margin-top: 24px;
+        border: 1px solid var(--black);
+        border-radius: var(--radius);
+        padding: 22px;
+        background: var(--white);
+      }
+      .outlook-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin-top: 18px;
+      }
+      .outlook-item {
+        min-height: 118px;
+        border: 1px solid var(--black);
+        border-radius: var(--radius);
+        padding: 16px;
+        background: var(--gray-100);
+      }
+      .outlook-item strong {
+        display: block;
+        margin-bottom: 8px;
+      }
+      .summary-preview {
+        display: grid;
+        gap: 12px;
+        border: 1px solid var(--black);
+        border-radius: var(--radius);
+        padding: 16px;
+        background: var(--gray-100);
+      }
+      .summary-preview__grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .summary-preview__item {
+        border: 1px solid var(--black);
+        border-radius: var(--radius);
+        padding: 12px;
+        background: var(--white);
+      }
+      .summary-preview__item span {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--gray-500);
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: .08em;
+      }
+
+      .final-cta {
+        text-align: center;
+      }
+      .final-cta h2,
+      .final-cta .lead {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .footer {
+        padding: 34px 0;
+        color: var(--gray-500);
+      }
+      .footer__inner {
+        display: flex;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      @media (max-width: 980px) {
+        .hero__grid,
+        .grid-2,
+        .assessment__layout,
+        .calculator-layout,
+        .form-layout {
+          grid-template-columns: 1fr;
+        }
+        .symptoms,
+        .system-map,
+        .before-after,
+        .proof-grid,
+        .size-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .side-panel {
+          position: static;
+        }
+        .estimate-panel {
+          position: static;
+        }
+      }
+
+      @media (max-width: 680px) {
+        .shell { width: min(100% - 28px, var(--max)); }
+        .section { padding: 58px 0; }
+        .nav__links { display: none; }
+        .hero { min-height: auto; }
+        .hero__actions {
+          grid-template-columns: 1fr;
+        }
+        .tool-tabs {
+          grid-template-columns: 1fr;
+        }
+        .tool-tab {
+          border-right: 0;
+          border-bottom: 1px solid var(--black);
+        }
+        .tool-tab:last-child { border-bottom: 0; }
+        .symptoms,
+        .system-map,
+        .before-after,
+        .options,
+        .result-grid,
+        .outlook-grid,
+        .summary-preview__grid,
+        .size-grid,
+        .module-list,
+        .form-grid,
+        .proof-grid {
+          grid-template-columns: 1fr;
+        }
+        .quiz__top,
+        .quiz__actions,
+        .footer__inner {
+          flex-direction: column;
+        }
+        .progress { width: 100%; }
+        .quiz__body { padding: 22px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="shell nav__inner">
+        <a class="brand" href="#top">NEO <span>Growth infrastructure</span></a>
+        <nav class="nav__links" aria-label="Main navigation">
+          <a href="#problem">Problem</a>
+          <a href="#system">System</a>
+          <a href="#outcome">Outcome</a>
+        </nav>
+        <a class="btn btn--dark" href="#assessment" data-open-tab="quiz">Start with clarity</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero section--dark">
+        <div class="shell hero__grid">
+          <div>
+            <p class="eyebrow">Growth systems for growing businesses</p>
+            <h1>Focus on your work. NEO builds the system around it.</h1>
+            <p class="lead">Marketing, website, CRM, calls, and follow-up connected into one operating layer for SMB teams that are growing faster than their internal infrastructure.</p>
+            <div class="hero__actions">
+              <a class="btn btn--dark" href="#assessment" data-open-tab="quiz">I do not know what I need</a>
+              <a class="btn" href="#calculator" data-open-tab="calculator">I know what I want</a>
+              <a class="btn" href="#contact" data-open-tab="form">Talk to NEO</a>
+            </div>
+          </div>
+          <aside class="hero__system" aria-label="What NEO connects">
+            <p class="eyebrow">What we connect</p>
+            <h3>One team for the business layer around your core work.</h3>
+            <ul>
+              <li><strong>Marketing</strong><span>Demand</span></li>
+              <li><strong>Website</strong><span>Capture</span></li>
+              <li><strong>CRM</strong><span>Context</span></li>
+              <li><strong>Calls</strong><span>Response</span></li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="problem">
+        <div class="shell">
+          <div class="grid-2">
+            <div>
+              <p class="eyebrow">The real bottleneck</p>
+              <h2>Growing businesses and businesses preparing for sale need the same thing: clarity.</h2>
+            </div>
+            <p class="lead">When work, leads, calls, clients, tasks, tools, and reporting are scattered, the business becomes harder to scale, manage, or value. The owner becomes the operating system.</p>
+          </div>
+          <div class="symptoms">
+            <article class="symptom"><span>01</span><h3>The business is hard to see</h3><p>Leads, clients, tasks, payments, calls, and follow-up live in separate tools and private memory.</p></article>
+            <article class="symptom"><span>02</span><h3>Chaos grows with the team</h3><p>More people means more handoffs, more missed steps, and more owner-dependent decisions.</p></article>
+            <article class="symptom"><span>03</span><h3>Leads and requests leak</h3><p>New demand appears in forms, calls, DMs, ads, referrals, and inboxes, but no single system owns the next step.</p></article>
+            <article class="symptom"><span>04</span><h3>Value is difficult to prove</h3><p>For scaling, management, or sale preparation, the business needs visible process, clean data, and repeatable operations.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--dark" id="system">
+        <div class="shell">
+          <p class="eyebrow">NEO Growth System</p>
+          <h2>Four pillars, connected around the way your business actually runs.</h2>
+          <p class="lead">NEO does not hand you disconnected services. We build the layer that helps a growing business attract demand, capture interest, respond fast, and remember every next step.</p>
+          <div class="system-map">
+            <article class="system-node"><small>01</small><h3>Attract</h3><p>Marketing, SMM, ads, and local presence that create clearer demand.</p></article>
+            <article class="system-node"><small>02</small><h3>Capture</h3><p>A focused website and forms that turn interest into real inquiries.</p></article>
+            <article class="system-node"><small>03</small><h3>Respond</h3><p>Calls, routing, and response logic that keep new opportunities from slipping away.</p></article>
+            <article class="system-node"><small>04</small><h3>Remember</h3><p>CRM automation that keeps every lead, status, note, and follow-up visible.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="outcome">
+        <div class="shell">
+          <div class="grid-2">
+            <div>
+              <p class="eyebrow">Before / After</p>
+              <h2>From owner-dependent chaos to a business that can be operated, improved, and understood.</h2>
+            </div>
+            <p class="lead">NEO is not only about demand. It is about building the connected layer around the business: acquisition, intake, response, CRM, automation, reporting, and operational visibility.</p>
+          </div>
+          <div class="before-after">
+            <article>
+              <p class="eyebrow">Before NEO</p>
+              <h3>The business runs through people, memory, and disconnected tools.</h3>
+              <ul>
+                <li>Client information is split between calls, chats, spreadsheets, CRMs, calendars, and inboxes.</li>
+                <li>Repeated work is done manually because the process is not clearly automated.</li>
+                <li>The owner or key people know how things work, but the system does not.</li>
+                <li>Reports do not show enough to manage growth, delegate confidently, or prepare the business for sale.</li>
+              </ul>
+            </article>
+            <article>
+              <p class="eyebrow">After NEO</p>
+              <h3>The business has a connected operating layer.</h3>
+              <ul>
+                <li>Leads, clients, calls, tasks, statuses, and documents move through one clear workflow.</li>
+                <li>Automation handles repeated steps, reminders, routing, updates, and handoffs.</li>
+                <li>The team can see who owns what, what happened, and what needs to happen next.</li>
+                <li>Management gets cleaner visibility into performance, bottlenecks, client flow, and business value.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section assessment" id="assessment">
+        <div class="shell">
+          <p class="eyebrow">Package estimate</p>
+          <h2>Answer a few questions, get an approximate package, send the request.</h2>
+          <p class="lead">This tool does not replace the NEO service. It helps estimate the monthly cost for the business infrastructure we build around your core business.</p>
+
+          <div class="tool-shell">
+            <div class="tool-tabs" role="tablist" aria-label="NEO package estimate workflow">
+              <button class="tool-tab is-active" type="button" role="tab" aria-selected="true" data-tab="quiz">1. Quick Diagnostic</button>
+              <button class="tool-tab" type="button" role="tab" aria-selected="false" data-tab="calculator">2. Calculate Your Package</button>
+              <button class="tool-tab" type="button" role="tab" aria-selected="false" data-tab="form">3. Send the Request</button>
+            </div>
+
+            <div class="tool-panel is-active" data-panel="quiz" id="quiz-panel">
+              <div class="assessment__layout">
+                <section class="quiz" aria-live="polite">
+                  <div class="quiz__top">
+                    <div>
+                      <strong id="quizLabel">Question 1 of 10</strong>
+                      <p id="quizMeta" style="margin:4px 0 0;color:var(--gray-500)">Operational clarity, revenue leak risk, and growth readiness.</p>
+                    </div>
+                    <div class="progress" aria-label="Quiz progress"><span id="progressBar"></span></div>
+                  </div>
+                  <div class="quiz__body" id="quizBody"></div>
+                </section>
+
+                <aside class="side-panel" aria-label="Live context summary">
+                  <p class="eyebrow">Live signal map</p>
+                  <h3>What the quiz is reading</h3>
+                  <dl>
+                    <div><dt>Operational clarity</dt><dd id="sideClarity">--</dd></div>
+                    <div><dt>Revenue leak risk</dt><dd id="sideRisk">--</dd></div>
+                    <div><dt>Growth readiness</dt><dd id="sideReadiness">--</dd></div>
+                    <div><dt>Likely bottleneck</dt><dd id="sideBottleneck">--</dd></div>
+                  </dl>
+                </aside>
+              </div>
+            </div>
+
+	            <div class="tool-panel" data-panel="calculator" id="calculator">
+	              <div class="calculator-layout">
+                <div class="config-panel">
+                  <section class="calc-section">
+	                    <div class="calc-section__head">
+	                      <div>
+	                        <p class="eyebrow">01 / Business size</p>
+	                        <h3>Tell us the operating scale</h3>
+	                      </div>
+	                    </div>
+	                    <div class="size-grid">
+	                      <label class="slider-field">
+	                        <span>Team size</span>
+	                        <strong id="teamSizeVal">18</strong>
+	                        <input id="teamSize" type="range" min="0" max="200" value="18" class="team-slider">
+	                      </label>
+	                      <label class="number-field">
+	                        <span>CRM + call users</span>
+	                        <input id="systemUsers" type="number" min="0" max="200" value="5">
+	                      </label>
+	                      <label class="number-field">
+	                        <span>Phone numbers</span>
+	                        <input id="phoneNumbers" type="number" min="0" max="80" value="1">
+                      </label>
+                    </div>
+                  </section>
+
+                  <section class="calc-section">
+                    <div class="calc-section__head">
+                      <div>
+                        <p class="eyebrow">02 / Modules</p>
+                        <h3>What should the package include?</h3>
+                      </div>
+                    </div>
+                    <div class="module-list" aria-label="Package modules">
+                      <label class="toggle-card is-on" data-calc-card="marketing"><input id="marketingEnabled" type="checkbox" checked><strong>Lead generation</strong><span>Marketing and SMM focused on steady qualified demand.</span></label>
+                      <label class="toggle-card is-on" data-calc-card="crm"><input id="crmEnabled" type="checkbox" checked><strong>Client automation</strong><span>monday CRM setup, workflows, and clean client history.</span></label>
+                      <label class="toggle-card is-on" data-calc-card="calls"><input id="callsEnabled" type="checkbox" checked><strong>Calls</strong><span>CloudTalk, numbers, routing logic, and response tracking.</span></label>
+	                      <label class="toggle-card is-on" data-calc-card="website"><input id="websiteEnabled" type="checkbox" checked><strong>Website</strong><span>A credible front door with forms and CRM handoff.</span></label>
+	                    </div>
+	                  </section>
+	                </div>
+
+                <aside class="estimate-panel" aria-label="Package estimate">
+                  <p class="eyebrow">Live estimate</p>
+	                  <h3 id="estimateTitle">Package estimate</h3>
+	                  <dl>
+	                    <div class="estimate-total"><dt>Estimated monthly package</dt><dd id="monthlyEstimate">$0</dd></div>
+	                    <div><dt>6-month subscription estimate</dt><dd id="sixMonthEstimate">$0</dd></div>
+	                  </dl>
+                  <div class="recommendation-box">
+                    <p class="eyebrow">Contract model</p>
+                    <p style="color:var(--gray-500);font-size:14px">Minimum contract: 6 months. Then continue with NEO or run it yourself.</p>
+                  </div>
+                  <strong>Selected modules</strong>
+                  <ul class="selected-list" id="selectedModules"></ul>
+                  <p style="color:var(--gray-500);font-size:14px">Final pricing depends on scope, ad budget, integrations, creative volume, and selected platforms.</p>
+                  <a class="btn btn--dark" href="#contact" data-open-tab="form">Send for exact quote</a>
+                </aside>
+              </div>
+              <div class="outlook-panel">
+                <p class="eyebrow">6-month business outlook</p>
+                <h3>What this package should help make possible over the next 6 months.</h3>
+                <div class="outlook-grid" id="businessOutlook"></div>
+              </div>
+            </div>
+
+            <div class="tool-panel" data-panel="form" id="contact">
+              <div class="form-layout">
+                <div>
+                  <p class="eyebrow">Exact quote form</p>
+                  <h3>Capture context after the user has value.</h3>
+                  <p class="lead">This form belongs after the assessment and calculator, so the request feels informed rather than abrupt.</p>
+                </div>
+                <form class="form-panel" id="quoteForm">
+                  <div class="form-grid">
+                    <label class="field"><span>Name</span><input name="name" autocomplete="name" required></label>
+                    <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+                    <label class="field"><span>Company</span><input name="company" autocomplete="organization"></label>
+                    <label class="field"><span>Team size</span><input name="team" type="number" min="0" max="500"></label>
+                    <label class="field wide"><span>What should NEO help build first?</span><textarea name="context" placeholder="Marketing, website, CRM, calls, automation, reporting..."></textarea></label>
+                    <div class="field wide">
+                      <span>Request summary</span>
+                      <div class="summary-preview" id="packageSummaryPreview"></div>
+                      <textarea id="packageSummary" name="packageSummary" hidden></textarea>
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:18px;flex-wrap:wrap">
+                    <span style="color:var(--gray-500);font-size:14px">The request includes the assessment answers, package configuration, and estimate.</span>
+                    <button class="btn btn--dark" type="submit">Submit request</button>
+                  </div>
+                  <div class="form-success" id="formSuccess">Request prepared with the selected package, assessment answers, and estimate.</div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--dark" id="proof">
+        <div class="shell">
+          <p class="eyebrow">Why NEO</p>
+          <h2>Built by operators, not isolated service providers.</h2>
+          <p class="lead">NEO is for owners who do not need one more vendor to manage. They need one accountable team for the layer around the business.</p>
+          <div class="proof-grid">
+            <article><h3>Business context first</h3><p>We map how demand, response, follow-up, and ownership work before proposing tools.</p></article>
+            <article><h3>One connected layer</h3><p>Marketing, website, CRM, calls, and automation are designed to work together, not compete for attention.</p></article>
+            <article><h3>Built to run</h3><p>The goal is not a prettier stack. It is a system the team can actually use after launch.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section final-cta">
+        <div class="shell">
+          <p class="eyebrow">Start with clarity</p>
+          <h2>Ready to stop managing the mess around your business?</h2>
+          <p class="lead">Answer a few questions, see the package NEO would build around your bottleneck, and send the context for an exact quote.</p>
+          <a class="btn btn--dark" href="#assessment" data-open-tab="quiz">Start the diagnostic</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="shell footer__inner">
+        <strong>NEO</strong>
+        <span>Black and white structural prototype. Replace wireframe styling with final design system later.</span>
+      </div>
+    </footer>
+
+    <script>
+(function (window) {
+  const threshold = 2;
+
+  const rules = {
+    stage: {
+      "Just starting to grow": [
+        ["marketing", 3, "Early growth needs a clearer demand engine."],
+        ["website", 2, "The business needs a simple front door for capture."],
+        ["crm", 1]
+      ],
+      "Consistent monthly leads": [
+        ["marketing", -4],
+        ["crm", 2, "Leads already exist, so the priority is handling and visibility."],
+        ["calls", 1],
+        ["website", 1]
+      ],
+      "Growing team and operations": [
+        ["marketing", -2],
+        ["crm", 3, "Team growth creates handoff and ownership problems."],
+        ["calls", 2]
+      ],
+      "Scaling rapidly": [
+        ["marketing", -2],
+        ["crm", 3, "Scale pressure needs a repeatable operating layer."],
+        ["calls", 2],
+        ["website", 1]
+      ],
+      "Operations feel chaotic": [
+        ["marketing", -3],
+        ["crm", 4, "Operational chaos points to automation and shared context."],
+        ["calls", 2]
+      ]
+    },
+    leadFlow: {
+      "Website forms": [
+        ["marketing", -1],
+        ["website", 2, "Website forms need a stronger capture-to-CRM handoff."],
+        ["crm", 2]
+      ],
+      Calls: [
+        ["marketing", -1],
+        ["calls", 3, "Calls are a primary intake channel."],
+        ["crm", 2]
+      ],
+      "Social media": [
+        ["website", 1],
+        ["crm", 2, "Social leads need a place to land and be followed up."]
+      ],
+      Referrals: [
+        ["marketing", -1],
+        ["website", 1],
+        ["crm", 2, "Referral demand needs clean intake and follow-up."]
+      ],
+      Ads: [
+        ["marketing", -1],
+        ["website", 2, "Ad traffic needs a clear conversion path."],
+        ["crm", 2]
+      ],
+      "Multiple disconnected channels": [
+        ["marketing", -2],
+        ["crm", 4, "Disconnected lead channels need one shared operating view."],
+        ["website", 2],
+        ["calls", 2]
+      ]
+    },
+    crm: {
+      "No CRM": [["crm", 4, "No CRM makes client context and next steps hard to manage."]],
+      "Basic CRM only": [["crm", 3, "A basic CRM needs stronger workflows and automation."]],
+      "CRM partially configured": [["crm", 2, "A partial CRM should be connected to the actual operating flow."]],
+      "CRM integrated with operations": [["crm", -2]],
+      "Not sure": [["crm", 3, "CRM uncertainty points to unclear process ownership."]]
+    },
+    followup: {
+      Immediately: [
+        ["calls", -2],
+        ["crm", -1]
+      ],
+      "Within a few hours": [["crm", 1]],
+      "Same day": [
+        ["crm", 2, "Same-day follow-up still benefits from clearer ownership."],
+        ["calls", 1]
+      ],
+      "1 to 2 days later": [
+        ["crm", 2],
+        ["calls", 3, "Slow response creates missed-opportunity risk."]
+      ],
+      Inconsistent: [
+        ["crm", 3],
+        ["calls", 3, "Inconsistent response needs routing, reminders, and ownership."]
+      ]
+    },
+    alignment: {
+      "Completely disconnected": [
+        ["crm", 4, "Disconnected systems need one connected operating layer."],
+        ["website", 1],
+        ["calls", 1]
+      ],
+      "Partially connected": [["crm", 2, "Partial connection still leaves handoff risk."]],
+      "Fully integrated": [["crm", -2]]
+    },
+    owner: {
+      "Everything depends on the owner": [
+        ["crm", 4, "Owner dependency needs process visibility and automation."],
+        ["calls", 1]
+      ],
+      "Owner manages most operations": [["crm", 3, "The business needs to reduce owner-held context."]],
+      "Business operates independently": [["crm", -1]]
+    },
+    visibility: {
+      "No visibility": [["crm", 4, "No visibility points to CRM, dashboards, and clean operating data."]],
+      "Partial visibility": [["crm", 3, "Partial visibility needs a clearer source of truth."]],
+      "Some reporting exists": [["crm", 1]],
+      "Full operational visibility": [["crm", -1]]
+    },
+    website: {
+      "We do not really use it": [["website", 4, "The website is not yet working as capture infrastructure."]],
+      "Informational only": [["website", 3, "An informational site needs a clearer conversion path."]],
+      "Generates some leads": [
+        ["marketing", -2],
+        ["website", 1],
+        ["crm", 2, "Existing website leads need better handoff and follow-up."]
+      ],
+      "Connected to CRM and automation": [["website", -2]],
+      "Fully optimized growth asset": [
+        ["website", -3],
+        ["marketing", -1]
+      ]
+    },
+    pain: {
+      "Not enough leads": [
+        ["marketing", 5, "The user explicitly needs more demand."],
+        ["website", 2]
+      ],
+      "Leads do not convert": [
+        ["marketing", -2],
+        ["website", 2, "Conversion issues need stronger capture and handoff."],
+        ["crm", 3],
+        ["calls", 2]
+      ],
+      "Team chaos": [
+        ["marketing", -2],
+        ["crm", 4, "Team chaos points to workflows, ownership, and automation."],
+        ["calls", 2]
+      ],
+      "Manual operations": [["crm", 4, "Manual operations need automation."]],
+      "Slow processes": [
+        ["crm", 3, "Slow processes need clearer workflows."],
+        ["calls", 1]
+      ],
+      "Lack of visibility": [["crm", 4, "Lack of visibility needs a source of truth."]],
+      "Scaling problems": [
+        ["marketing", -2],
+        ["crm", 3, "Scaling problems need repeatable systems."],
+        ["calls", 2],
+        ["website", 1]
+      ]
+    }
+  };
+
+  function packageTitleFor(modules) {
+    if (modules.marketing && modules.website && modules.crm && modules.calls) return "Full Growth Infrastructure Package";
+    if (modules.marketing && modules.website) return "Acquisition and Capture Package";
+    if (!modules.marketing && modules.crm && modules.calls && modules.website) return "Conversion and Operating Layer Package";
+    if (!modules.marketing && modules.crm && modules.calls) return "Operations and Response Package";
+    if (!modules.marketing && modules.crm && modules.website) return "Visibility and Capture Package";
+    if (modules.crm && !modules.marketing && !modules.website && !modules.calls) return "Automation and Visibility Package";
+    return "Configured Operating Layer Package";
+  }
+
+  function recommendationFromAnswers(answers, scores) {
+    const moduleScores = { marketing: 0, website: 0, crm: 0, calls: 0 };
+    const reasons = [];
+    const answer = id => answers?.[id]?.label;
+    const add = (module, points, reason) => {
+      moduleScores[module] += points;
+      if (points > 0 && reason) reasons.push(reason);
+    };
+
+    Object.keys(rules).forEach(questionId => {
+      const selectedRules = rules[questionId][answer(questionId)] || [];
+      selectedRules.forEach(rule => add(rule[0], rule[1], rule[2]));
+    });
+
+    const automationValue = Number(answer("automation"));
+    if (Number.isFinite(automationValue)) {
+      if (automationValue < 40) add("crm", 4, "Manual operations need automation.");
+      else if (automationValue < 70) add("crm", 2, "Partially manual operations need cleaner workflows.");
+      else add("crm", -1);
+    }
+
+    const modules = {
+      marketing: moduleScores.marketing >= threshold,
+      website: moduleScores.website >= threshold,
+      crm: moduleScores.crm >= threshold,
+      calls: moduleScores.calls >= threshold
+    };
+
+    if (!Object.values(modules).some(Boolean)) modules.crm = true;
+
+    const topReasons = [...new Set(reasons)].slice(0, 2);
+    return {
+      title: packageTitleFor(modules),
+      reason: topReasons.length
+        ? `${topReasons.join(" ")} The selected package avoids modules that the quiz does not support.`
+        : `The assessment points to ${scores?.bottleneck || "operations"} as the main signal. The package starts with the smallest useful operating layer.`,
+      modules,
+      moduleScores
+    };
+  }
+
+  window.NEOQuizCalculatorLogic = {
+    packageTitleFor,
+    recommendationFromAnswers
+  };
+  window.__neoRecommendationFromAnswers = recommendationFromAnswers;
+})(window);
+
+    </script>
+    <script>
+      const questions = [
+        {
+          id: "stage",
+          title: "What best describes your business today?",
+          hint: "This helps locate the current growth stage before we inspect systems.",
+          type: "single",
+          options: [
+            { label: "Just starting to grow", clarity: 46, risk: 42, readiness: 38, bottleneck: "Scaling" },
+            { label: "Consistent monthly leads", clarity: 58, risk: 38, readiness: 54, bottleneck: "Conversion" },
+            { label: "Growing team and operations", clarity: 52, risk: 50, readiness: 60, bottleneck: "Operations" },
+            { label: "Scaling rapidly", clarity: 62, risk: 58, readiness: 72, bottleneck: "Scaling" },
+            { label: "Operations feel chaotic", clarity: 26, risk: 78, readiness: 32, bottleneck: "Operations" }
+          ]
+        },
+        {
+          id: "leadFlow",
+          title: "How do new leads currently enter your business?",
+          hint: "Select the channel that feels most representative. Disconnected channels create more leak risk.",
+          type: "single",
+          options: [
+            { label: "Website forms", clarity: 64, risk: 36, readiness: 58, bottleneck: "Acquisition" },
+            { label: "Calls", clarity: 50, risk: 48, readiness: 46, bottleneck: "Conversion" },
+            { label: "Social media", clarity: 44, risk: 52, readiness: 42, bottleneck: "Acquisition" },
+            { label: "Referrals", clarity: 48, risk: 40, readiness: 46, bottleneck: "Acquisition" },
+            { label: "Ads", clarity: 56, risk: 44, readiness: 55, bottleneck: "Conversion" },
+            { label: "Multiple disconnected channels", clarity: 24, risk: 82, readiness: 34, bottleneck: "Visibility" }
+          ]
+        },
+        {
+          id: "crm",
+          title: "Do you currently use a CRM system?",
+          hint: "CRM maturity is one of the strongest signals for operational clarity.",
+          type: "single",
+          options: [
+            { label: "No CRM", clarity: 18, risk: 78, readiness: 22, bottleneck: "Conversion" },
+            { label: "Basic CRM only", clarity: 42, risk: 58, readiness: 42, bottleneck: "Operations" },
+            { label: "CRM partially configured", clarity: 58, risk: 44, readiness: 56, bottleneck: "Operations" },
+            { label: "CRM integrated with operations", clarity: 84, risk: 22, readiness: 82, bottleneck: "Scaling" },
+            { label: "Not sure", clarity: 30, risk: 66, readiness: 34, bottleneck: "Visibility" }
+          ]
+        },
+        {
+          id: "followup",
+          title: "How fast are new leads contacted?",
+          hint: "Response time is often where invisible revenue leakage begins.",
+          type: "single",
+          options: [
+            { label: "Immediately", clarity: 82, risk: 12, readiness: 78, bottleneck: "Scaling" },
+            { label: "Within a few hours", clarity: 68, risk: 28, readiness: 64, bottleneck: "Conversion" },
+            { label: "Same day", clarity: 54, risk: 44, readiness: 50, bottleneck: "Conversion" },
+            { label: "1 to 2 days later", clarity: 34, risk: 74, readiness: 34, bottleneck: "Conversion" },
+            { label: "Inconsistent", clarity: 26, risk: 84, readiness: 30, bottleneck: "Operations" }
+          ]
+        },
+        {
+          id: "automation",
+          title: "How automated are your daily business operations?",
+          hint: "Move the slider from fully manual to highly automated.",
+          type: "slider"
+        },
+        {
+          id: "alignment",
+          title: "Do your marketing, sales, and operations systems work together?",
+          hint: "The assessment looks for handoff quality across the whole operating layer.",
+          type: "single",
+          options: [
+            { label: "Completely disconnected", clarity: 18, risk: 82, readiness: 24, bottleneck: "Visibility" },
+            { label: "Partially connected", clarity: 46, risk: 56, readiness: 46, bottleneck: "Operations" },
+            { label: "Mostly connected", clarity: 70, risk: 34, readiness: 66, bottleneck: "Scaling" },
+            { label: "Fully integrated", clarity: 90, risk: 16, readiness: 88, bottleneck: "Scaling" }
+          ]
+        },
+        {
+          id: "owner",
+          title: "How dependent is the business on the owner?",
+          hint: "Owner dependency is a practical signal for whether the system can scale.",
+          type: "single",
+          options: [
+            { label: "Everything depends on the owner", clarity: 24, risk: 74, readiness: 18, bottleneck: "Operations" },
+            { label: "Owner manages most operations", clarity: 42, risk: 58, readiness: 38, bottleneck: "Operations" },
+            { label: "Team handles daily operations", clarity: 70, risk: 34, readiness: 70, bottleneck: "Scaling" },
+            { label: "Business operates independently", clarity: 88, risk: 18, readiness: 90, bottleneck: "Scaling" }
+          ]
+        },
+        {
+          id: "visibility",
+          title: "Can you clearly see where revenue leaks happen?",
+          hint: "Visibility turns vague growth anxiety into specific operating work.",
+          type: "single",
+          options: [
+            { label: "No visibility", clarity: 18, risk: 86, readiness: 24, bottleneck: "Visibility" },
+            { label: "Partial visibility", clarity: 42, risk: 60, readiness: 42, bottleneck: "Visibility" },
+            { label: "Some reporting exists", clarity: 62, risk: 42, readiness: 60, bottleneck: "Operations" },
+            { label: "Full operational visibility", clarity: 88, risk: 18, readiness: 86, bottleneck: "Scaling" }
+          ]
+        },
+        {
+          id: "website",
+          title: "Does your website actively support growth?",
+          hint: "The website is treated as capture infrastructure, not just a brochure.",
+          type: "single",
+          options: [
+            { label: "We do not really use it", clarity: 26, risk: 70, readiness: 28, bottleneck: "Acquisition" },
+            { label: "Informational only", clarity: 42, risk: 58, readiness: 40, bottleneck: "Acquisition" },
+            { label: "Generates some leads", clarity: 62, risk: 40, readiness: 60, bottleneck: "Conversion" },
+            { label: "Connected to CRM and automation", clarity: 82, risk: 22, readiness: 82, bottleneck: "Scaling" },
+            { label: "Fully optimized growth asset", clarity: 90, risk: 14, readiness: 90, bottleneck: "Scaling" }
+          ]
+        },
+        {
+          id: "pain",
+          title: "What feels like the biggest bottleneck right now?",
+          hint: "This answer gives the result its strategic recommendation.",
+          type: "single",
+          options: [
+            { label: "Not enough leads", clarity: 48, risk: 56, readiness: 46, bottleneck: "Acquisition" },
+            { label: "Leads do not convert", clarity: 44, risk: 68, readiness: 42, bottleneck: "Conversion" },
+            { label: "Team chaos", clarity: 30, risk: 70, readiness: 34, bottleneck: "Operations" },
+            { label: "Manual operations", clarity: 34, risk: 62, readiness: 28, bottleneck: "Operations" },
+            { label: "Slow processes", clarity: 42, risk: 58, readiness: 38, bottleneck: "Operations" },
+            { label: "Lack of visibility", clarity: 26, risk: 76, readiness: 34, bottleneck: "Visibility" },
+            { label: "Scaling problems", clarity: 46, risk: 58, readiness: 50, bottleneck: "Scaling" }
+          ]
+        }
+      ];
+
+      const loadingMessages = [
+        "Good. We are mapping the shape of your current growth system.",
+        "A few signals are already pointing to where opportunities may be leaking.",
+        "Now connecting marketing, sales, and operations into one package view.",
+        "Almost there. The useful part is not the score, it is the pattern behind it.",
+        "Building your infrastructure snapshot."
+      ];
+
+      const state = {
+        index: 0,
+        answers: {},
+        selected: null,
+        slider: 50
+      };
+      let quizResultScores = null;
+
+      const body = document.getElementById("quizBody");
+      const label = document.getElementById("quizLabel");
+      const meta = document.getElementById("quizMeta");
+      const progress = document.getElementById("progressBar");
+
+      function openToolTab(tabName, shouldScroll = true) {
+        document.querySelectorAll(".tool-tab").forEach(tab => {
+          const isActive = tab.dataset.tab === tabName;
+          tab.classList.toggle("is-active", isActive);
+          tab.setAttribute("aria-selected", isActive ? "true" : "false");
+        });
+        document.querySelectorAll(".tool-panel").forEach(panel => {
+          panel.classList.toggle("is-active", panel.dataset.panel === tabName);
+        });
+        if (shouldScroll) {
+          const assessment = document.getElementById("assessment");
+          const navHeight = document.querySelector(".nav")?.offsetHeight || 0;
+          const top = assessment.getBoundingClientRect().top + window.scrollY - navHeight;
+          window.scrollTo({ top, behavior: "smooth" });
+        }
+      }
+
+      document.addEventListener("click", event => {
+        const trigger = event.target.closest("[data-open-tab]");
+        if (!trigger) return;
+        event.preventDefault();
+        openToolTab(trigger.dataset.openTab);
+      });
+
+      document.querySelectorAll(".tool-tab").forEach(tab => {
+        tab.addEventListener("click", () => openToolTab(tab.dataset.tab, false));
+      });
+
+      function average(values) {
+        return Math.round(values.reduce((sum, value) => sum + value, 0) / Math.max(values.length, 1));
+      }
+
+      function currentScores() {
+        const answers = Object.values(state.answers);
+        if (!answers.length) return null;
+        return {
+          clarity: average(answers.map(a => a.clarity)),
+          risk: average(answers.map(a => a.risk)),
+          readiness: average(answers.map(a => a.readiness)),
+          bottleneck: dominantBottleneck(answers)
+        };
+      }
+
+      function dominantBottleneck(answers) {
+        const counts = {};
+        answers.forEach(answer => {
+          counts[answer.bottleneck] = (counts[answer.bottleneck] || 0) + 1;
+        });
+        return Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0] || "--";
+      }
+
+      function updateSidePanel() {
+        const scores = currentScores();
+        document.getElementById("sideClarity").textContent = scores ? scores.clarity + "/100" : "--";
+        document.getElementById("sideRisk").textContent = scores ? scores.risk + "/100" : "--";
+        document.getElementById("sideReadiness").textContent = scores ? scores.readiness + "/100" : "--";
+        document.getElementById("sideBottleneck").textContent = scores ? scores.bottleneck : "--";
+      }
+
+      function setProgress() {
+        progress.style.setProperty("--progress", Math.round((state.index / questions.length) * 100) + "%");
+      }
+
+      function renderQuestion() {
+        const question = questions[state.index];
+        state.selected = state.answers[question.id] || null;
+        state.slider = question.type === "slider" && state.answers[question.id] ? state.answers[question.id].value : 50;
+
+        label.textContent = `Question ${state.index + 1} of ${questions.length}`;
+        meta.textContent = "Operational clarity, revenue leak risk, and growth readiness.";
+        setProgress();
+        updateSidePanel();
+
+        const optionsHtml = question.type === "single"
+          ? `<div class="options">${question.options.map((option, index) => `<button class="option ${state.selected?.label === option.label ? "is-selected" : ""}" type="button" data-option="${index}">${option.label}</button>`).join("")}</div>`
+          : `<div class="slider-wrap"><input id="automationSlider" type="range" min="0" max="100" value="${state.slider}"><div class="slider-labels"><span>Fully manual</span><strong id="sliderValue">${state.slider}</strong><span>Highly automated</span></div></div>`;
+
+        body.innerHTML = `
+          <h3>${question.title}</h3>
+          <p class="hint">${question.hint}</p>
+          ${optionsHtml}
+          <div class="quiz__actions">
+            <button class="btn" type="button" id="backBtn" ${state.index === 0 ? "disabled" : ""}>Back</button>
+            <button class="btn btn--dark" type="button" id="nextBtn" ${question.type === "single" && !state.selected ? "disabled" : ""}>${state.index === questions.length - 1 ? "Build results" : "Next"}</button>
+          </div>
+        `;
+
+        body.querySelectorAll("[data-option]").forEach(button => {
+          button.addEventListener("click", () => {
+            const option = question.options[Number(button.dataset.option)];
+            state.selected = option;
+            state.answers[question.id] = option;
+            renderQuestion();
+          });
+        });
+
+        const slider = document.getElementById("automationSlider");
+        if (slider) {
+          slider.addEventListener("input", () => {
+            const value = Number(slider.value);
+            state.slider = value;
+            document.getElementById("sliderValue").textContent = value;
+            state.answers[question.id] = {
+              label: String(value),
+              value,
+              clarity: value,
+              risk: 100 - value,
+              readiness: value,
+              bottleneck: value < 40 ? "Operations" : value < 70 ? "Scaling" : "Visibility"
+            };
+            updateSidePanel();
+          });
+          if (!state.answers[question.id]) {
+            slider.dispatchEvent(new Event("input"));
+          }
+        }
+
+        document.getElementById("backBtn").addEventListener("click", () => {
+          if (state.index > 0) {
+            state.index -= 1;
+            renderQuestion();
+          }
+        });
+
+        document.getElementById("nextBtn").addEventListener("click", () => {
+          if (state.index === questions.length - 1) {
+            renderLoading(renderResult);
+            return;
+          }
+          const shouldLoad = [0, 2, 5].includes(state.index);
+          state.index += 1;
+          if (shouldLoad) renderLoading(renderQuestion);
+          else renderQuestion();
+        });
+      }
+
+      function renderLoading(callback) {
+        const message = loadingMessages[Math.min(Math.floor(state.index / 2), loadingMessages.length - 1)];
+        label.textContent = "Reading signals";
+        meta.textContent = "Short context pause.";
+        progress.style.setProperty("--progress", Math.round((state.index / questions.length) * 100) + "%");
+        body.innerHTML = `
+          <div class="loading">
+            <div>
+              <div class="loading__ring" aria-hidden="true"></div>
+              <h3>${message}</h3>
+              <p class="hint">This pause keeps the assessment feeling intentional and gives the user a reason to continue.</p>
+            </div>
+          </div>
+        `;
+        window.setTimeout(callback, 850);
+      }
+
+      function resultHeadline(scores) {
+        if (scores.clarity < 40 || scores.risk > 68) return "Your growth systems are creating operational friction.";
+        if (scores.clarity < 70) return "Your business is growing faster than your infrastructure.";
+        return "Your systems are positioned for scalable growth.";
+      }
+
+      function recommendationsFor(bottleneck) {
+        const map = {
+          Acquisition: ["Clarify the offer and lead channels.", "Connect campaigns to a focused website capture path.", "Track lead source quality before increasing spend."],
+          Conversion: ["Connect forms, calls, and CRM into one response workflow.", "Define follow-up timing and owner for every lead.", "Measure response speed and stage conversion."],
+          Operations: ["Reduce owner-dependent handoffs.", "Create a shared CRM operating view.", "Automate repeated statuses, reminders, and intake tasks."],
+          Visibility: ["Build a simple revenue-leak dashboard.", "Track lead source, response time, stage, and next step.", "Connect reporting across website, CRM, and calls."],
+          Scaling: ["Standardize the workflows that are already working.", "Connect marketing, CRM, calls, and reporting before volume increases.", "Turn the operating model into a repeatable system."]
+        };
+        return map[bottleneck] || map.Operations;
+      }
+
+      const recommendationFromAnswers = window.NEOQuizCalculatorLogic?.recommendationFromAnswers;
+      if (typeof recommendationFromAnswers !== "function") {
+        throw new Error("NEO quiz calculator recommendation logic is not loaded.");
+      }
+
+      function setModuleEnabled(name, value) {
+        const input = calcEl(`${name}Enabled`);
+        if (input) input.checked = value;
+      }
+
+	      function applyRecommendedPackage(scores) {
+	        const recommendation = recommendationFromAnswers(state.answers, scores);
+	        Object.entries(recommendation.modules).forEach(([name, value]) => setModuleEnabled(name, value));
+	        renderCalculator();
+	      }
+
+      function quizAnswersSummary() {
+        return questions
+          .filter(question => state.answers[question.id])
+          .map(question => `${question.title}: ${state.answers[question.id].label}`)
+          .join("\\n");
+      }
+
+      function renderResult() {
+        const scores = currentScores() || { clarity: 50, risk: 50, readiness: 50, bottleneck: "Operations" };
+        quizResultScores = scores;
+        label.textContent = "Assessment result";
+        meta.textContent = "Package context summary";
+        progress.style.setProperty("--progress", "100%");
+        updateSidePanel();
+        applyRecommendedPackage(scores);
+
+        body.innerHTML = `
+          <h3>${resultHeadline(scores)}</h3>
+          <p class="hint">Primary bottleneck: <strong>${scores.bottleneck}</strong>. Businesses with similar setups often lose opportunities through slow response, fragmented context, or missing visibility.</p>
+          <div class="result-grid">
+            <article class="score-card"><span>Operational clarity</span><strong>${scores.clarity}</strong><div class="bar"><span style="--value:${scores.clarity}%"></span></div></article>
+            <article class="score-card"><span>Revenue leak risk</span><strong>${scores.risk}</strong><div class="bar"><span style="--value:${scores.risk}%"></span></div></article>
+            <article class="score-card"><span>Growth readiness</span><strong>${scores.readiness}</strong><div class="bar"><span style="--value:${scores.readiness}%"></span></div></article>
+          </div>
+          <h3>Recommended next moves</h3>
+          <ul class="recommendations">${recommendationsFor(scores.bottleneck).map(item => `<li>${item}</li>`).join("")}</ul>
+          <div class="quiz__actions">
+            <button class="btn" type="button" id="restartBtn">Restart</button>
+            <a class="btn btn--dark" href="#calculator" data-open-tab="calculator">Configure package</a>
+          </div>
+        `;
+
+        document.getElementById("restartBtn").addEventListener("click", () => {
+          state.index = 0;
+          state.answers = {};
+          renderQuestion();
+        });
+      }
+
+      renderQuestion();
+
+      const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+      const calcEl = id => document.getElementById(id);
+	      const numberFrom = id => {
+	        const input = calcEl(id);
+	        if (!input) return 0;
+	        const value = Number(input.value);
+	        return Number.isFinite(value) ? Math.max(0, value) : 0;
+	      };
+	      const checked = id => Boolean(calcEl(id)?.checked);
+	      const enabled = name => calcEl(`${name}Enabled`).checked;
+	      let calculatorSnapshot = null;
+
+      function businessOutlookFor(selection) {
+        const outcomes = [];
+        if (selection.marketing) outcomes.push({ title: "More consistent demand", text: "Marketing and SMM create a clearer acquisition engine instead of irregular promotion." });
+        if (selection.website) outcomes.push({ title: "A stronger front door", text: "Website and capture work make it easier for visitors to understand the offer and take action." });
+        if (selection.crm) outcomes.push({ title: "Cleaner operating visibility", text: "CRM and automation give leads, clients, statuses, and follow-up one shared place." });
+        if (selection.calls) outcomes.push({ title: "Faster response", text: "Calls and response workflows reduce missed inbound opportunities and slow handoffs." });
+        if (outcomes.length === 0) outcomes.push({ title: "Select modules", text: "Choose at least one module to see the expected business outcomes." });
+        outcomes.push({ title: "By month 6", text: "The business should have a repeatable infrastructure layer instead of scattered tools and manual coordination." });
+        return outcomes;
+      }
+
+      function renderCalculator() {
+        const teamSize = numberFrom("teamSize");
+        const systemUsersInput = numberFrom("systemUsers");
+        const roundedSystemUsers = systemUsersInput === 0 ? 0 : Math.ceil(systemUsersInput / 5) * 5;
+        const phoneNumbers = numberFrom("phoneNumbers");
+        calcEl("teamSizeVal").textContent = teamSize;
+
+        const marketing = enabled("marketing");
+        const crm = enabled("crm");
+        const calls = enabled("calls");
+        const website = enabled("website");
+        const pricing = {
+          marketingService: 1500,
+          crmService: 420,
+          callsService: 260,
+          websiteService: 180,
+          crmSeat: 28,
+          callSeat: 29,
+          phoneNumber: 7.0782,
+          crmSetupBase: 650,
+          callsSetupBase: 420,
+          websiteSetup: 900,
+          marketingSetup: 500
+        };
+
+        const leadMultiplier = teamSize >= 80 ? 1.8 : teamSize >= 35 ? 1.35 : 1;
+        const servicesMonthly =
+          (marketing ? pricing.marketingService * leadMultiplier : 0) +
+          (crm ? pricing.crmService : 0) +
+          (calls ? pricing.callsService : 0) +
+          (website ? pricing.websiteService : 0);
+
+        const crmSeats = crm ? Math.max(roundedSystemUsers, 3) : 0;
+        const callUsers = calls ? Math.max(roundedSystemUsers, 1) : 0;
+        const subscriptionsMonthly =
+          crmSeats * pricing.crmSeat +
+          callUsers * pricing.callSeat +
+          (calls ? phoneNumbers * pricing.phoneNumber : 0);
+
+        const setup =
+          (marketing ? pricing.marketingSetup : 0) +
+          (crm ? pricing.crmSetupBase + roundedSystemUsers * 35 : 0) +
+          (calls ? pricing.callsSetupBase + roundedSystemUsers * 25 + phoneNumbers * 35 : 0) +
+          (website ? pricing.websiteSetup : 0);
+
+        const subscriptionMonths = 6;
+        const recurringMonthly = servicesMonthly + subscriptionsMonthly;
+        const monthly = recurringMonthly + setup / subscriptionMonths;
+        const six = monthly * subscriptionMonths;
+
+        calcEl("monthlyEstimate").textContent = money.format(monthly);
+        calcEl("sixMonthEstimate").textContent = money.format(six);
+        calcEl("estimateTitle").textContent = "Package estimate";
+
+        ["marketing", "crm", "calls", "website"].forEach(name => {
+          document.querySelector(`[data-calc-card="${name}"]`).classList.toggle("is-on", enabled(name));
+        });
+
+        const modules = [
+	          marketing && "Lead generation: steady demand starting from 5 qualified leads/month",
+	          crm && `Client automation: ${crmSeats} CRM seats`,
+	          calls && `Calls: ${callUsers} users and ${phoneNumbers} phone number${phoneNumbers === 1 ? "" : "s"}`,
+	          website && "Website: front door, forms and CRM handoff"
+	        ].filter(Boolean);
+
+        calcEl("selectedModules").innerHTML = modules.length
+          ? modules.map(module => `<li>${module}</li>`).join("")
+          : "<li>Select at least one module.</li>";
+        calcEl("businessOutlook").innerHTML = businessOutlookFor({ marketing, crm, calls, website })
+          .map(outcome => `<article class="outlook-item"><strong>${outcome.title}</strong><p>${outcome.text}</p></article>`)
+          .join("");
+
+        calculatorSnapshot = {
+          teamSize,
+          systemUsers: systemUsersInput,
+          roundedSystemUsers,
+          crmSeats,
+          callUsers,
+          phoneNumbers,
+          modules,
+          businessOutlook: businessOutlookFor({ marketing, crm, calls, website }),
+          servicesMonthly: money.format(servicesMonthly),
+          subscriptionsMonthly: money.format(subscriptionsMonthly),
+          recurringMonthly: money.format(recurringMonthly),
+          monthly: money.format(monthly),
+          setup: money.format(setup),
+          sixMonth: money.format(six),
+          subscriptionMonths
+	        };
+        syncFormSummary();
+      }
+
+      function renderSummaryPreview({ scores, recommendation }) {
+        const preview = document.getElementById("packageSummaryPreview");
+        if (!preview || !calculatorSnapshot) return;
+        const assessmentLabel = scores ? `${scores.bottleneck} bottleneck` : "Quiz not completed yet";
+        const packageLabel = recommendation ? recommendation.title : "Configured package";
+        preview.innerHTML = `
+          <div class="summary-preview__grid">
+	            <div class="summary-preview__item"><span>Assessment</span><strong>${assessmentLabel}</strong></div>
+	            <div class="summary-preview__item"><span>Package</span><strong>${packageLabel}</strong></div>
+	            <div class="summary-preview__item"><span>Monthly</span><strong>${calculatorSnapshot.monthly}</strong></div>
+	            <div class="summary-preview__item"><span>6-month subscription</span><strong>${calculatorSnapshot.sixMonth}</strong></div>
+	          </div>
+          <div class="summary-preview__item">
+            <span>Selected modules</span>
+            <p>${calculatorSnapshot.modules.length ? calculatorSnapshot.modules.join("<br>") : "No modules selected"}</p>
+          </div>
+          <p style="margin:0;color:var(--gray-500);font-size:14px">The full request payload, including quiz answers and package details, will be sent with the form.</p>
+        `;
+      }
+
+      function syncFormSummary() {
+        const field = document.getElementById("packageSummary");
+        if (!field || !calculatorSnapshot) return;
+        const scores = quizResultScores;
+        const recommendation = scores ? recommendationFromAnswers(state.answers, scores) : null;
+        const summary = [
+          "NEO request summary",
+          "",
+          scores ? `Assessment result: ${scores.bottleneck}` : "Assessment result: not completed yet",
+          scores ? `Operational clarity: ${scores.clarity}/100` : "",
+          scores ? `Revenue leak risk: ${scores.risk}/100` : "",
+          scores ? `Growth readiness: ${scores.readiness}/100` : "",
+          recommendation ? `Package: ${recommendation.title}` : "Package: configured package by default",
+          "",
+          "Selected modules:",
+          calculatorSnapshot.modules.length ? calculatorSnapshot.modules.map(module => `- ${module}`).join("\\n") : "- No modules selected",
+          "",
+	          `Estimated monthly package: ${calculatorSnapshot.monthly}`,
+	          `Recurring monthly before setup amortization: ${calculatorSnapshot.recurringMonthly}`,
+	          `6-month subscription estimate: ${calculatorSnapshot.sixMonth}`,
+	          "Minimum contract: 6 months. Then continue with NEO or run it yourself.",
+          "",
+          "6-month business outlook:",
+          calculatorSnapshot.businessOutlook.map(outcome => `- ${outcome.title}: ${outcome.text}`).join("\\n"),
+          "",
+	          "Business scale:",
+	          `- Team size: ${calculatorSnapshot.teamSize} people`,
+	          `- CRM + call users input: ${calculatorSnapshot.systemUsers} people`,
+	          `- Rounded system users for estimate: ${calculatorSnapshot.roundedSystemUsers} people`,
+	          `- CRM: ${calculatorSnapshot.crmSeats} seats`,
+          `- Telephony: ${calculatorSnapshot.callUsers} users, ${calculatorSnapshot.phoneNumbers} number(s)`,
+          "",
+          "Assessment answers:",
+          quizAnswersSummary() || "Not completed yet"
+        ].filter(line => line !== "").join("\\n");
+        field.value = summary;
+        renderSummaryPreview({ scores, recommendation });
+
+        const teamField = document.querySelector('input[name="team"]');
+        if (teamField) teamField.value = calculatorSnapshot.teamSize;
+
+        const contextField = document.querySelector('textarea[name="context"]');
+        if (contextField && !contextField.dataset.userEdited) {
+          contextField.value = scores
+            ? `Primary bottleneck: ${scores.bottleneck}. Package: ${recommendation.title}.`
+            : "Package configured before assessment completion.";
+        }
+      }
+
+      document.querySelectorAll("#calculator input, #calculator select").forEach(element => {
+        element.addEventListener("input", renderCalculator);
+        element.addEventListener("change", renderCalculator);
+      });
+      // Slider: live update label without waiting for change
+      calcEl("teamSize").addEventListener("input", renderCalculator);
+      document.querySelector('textarea[name="context"]').addEventListener("input", event => {
+        event.target.dataset.userEdited = "true";
+      });
+      renderCalculator();
+
+      document.getElementById("quoteForm").addEventListener("submit", event => {
+        event.preventDefault();
+        if (!event.currentTarget.checkValidity()) {
+          event.currentTarget.reportValidity();
+          return;
+        }
+        syncFormSummary();
+        const formData = new FormData(event.currentTarget);
+        const body = encodeURIComponent([...formData.entries()].map(([key, value]) => `${key}: ${value}`).join("\\n\\n"));
+        window.location.href = `mailto:hello@neo-project.com?subject=NEO%20package%20request&body=${body}`;
+        document.getElementById("formSuccess").classList.add("is-on");
+      });
+    </script>
+  </body>
+</html>

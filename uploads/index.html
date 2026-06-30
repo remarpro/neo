@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Neo Project</title>
+    <meta name="description" content="Neo Project builds the marketing, website, CRM automation and call infrastructure around your business.">
+    <meta name="theme-color" content="#050507">
+    <meta property="og:image" content="../Визуал/Иконки/neo-social-avatar.png">
+    <link rel="icon" type="image/svg+xml" href="../Визуал/Иконки/neo-icon.svg">
+    <link rel="apple-touch-icon" href="../Визуал/Иконки/neo-social-avatar.png">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Neo Project home">
+        <img src="../Визуал/Иконки/neo-wordmark.svg" alt="NEO">
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#value">Value</a>
+        <a href="#system">System</a>
+        <a href="#calculator">Calculator</a>
+      </nav>
+      <a class="outline-button header-cta" href="#calculator">Estimate package</a>
+    </header>
+
+    <main id="top">
+      <section class="hero dark-section">
+        <div class="hero-image" aria-hidden="true">
+          <img src="../Визуал/Референсы/assets/approach-space.png" alt="">
+        </div>
+        <div class="container hero-content">
+          <p class="eyebrow">Business infrastructure for what is next</p>
+          <h1>Neo Project</h1>
+          <p class="hero-line">You do what you are exceptionally good at. We build everything around it.</p>
+          <p class="hero-copy">Marketing, lead generation, CRM automation, calls and a website for SMB teams in one managed product.</p>
+          <div class="hero-actions">
+            <a class="outline-button" href="#calculator">Build my package</a>
+            <a class="text-link dark" href="#value">See business value</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="statement light-section" id="value">
+        <div class="container statement-grid">
+          <div>
+            <p class="eyebrow violet">Why Neo exists</p>
+            <h2>Great businesses should not be slowed down by scattered tools and contractors.</h2>
+          </div>
+          <div class="statement-copy">
+            <p>You already know how to deliver your core service. The hard part is everything around it: being found, turning interest into leads, answering fast, storing context and following up without chaos.</p>
+            <p>Neo Project gives you one team and one system for the business layer that usually gets assembled from a dozen disconnected pieces.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="value-wall dark-section">
+        <div class="container value-grid">
+          <article class="visual-tile large">
+            <img src="../Визуал/Референсы/assets/work-face.png" alt="">
+          </article>
+          <article class="value-card">
+            <span>01</span>
+            <h3>Lead flow</h3>
+            <p>Marketing and SMM designed to create steady demand, starting from 5 qualified leads per month.</p>
+          </article>
+          <article class="value-card">
+            <span>02</span>
+            <h3>Fast response</h3>
+            <p>A CRM shaped around your process, so every lead, client note and next step has a clear place.</p>
+          </article>
+          <article class="value-card">
+            <span>03</span>
+            <h3>No missed calls</h3>
+            <p>Call intake, routing and tracking that help your team answer quickly and keep the full client story.</p>
+          </article>
+          <article class="value-card">
+            <span>04</span>
+            <h3>A credible front door</h3>
+            <p>A website that explains what you do, builds trust and gives people a simple path to contact you.</p>
+          </article>
+          <article class="visual-tile">
+            <img src="../Визуал/Референсы/assets/work-glass.png" alt="">
+          </article>
+        </div>
+      </section>
+
+      <section class="system-section light-section" id="system">
+        <div class="container section-heading">
+          <p class="eyebrow violet">One managed system</p>
+          <h2>Four business outcomes, connected.</h2>
+        </div>
+        <div class="container outcome-grid">
+          <article>
+            <h3>Attract</h3>
+            <p>Content, ads and local presence that help the right people discover you.</p>
+          </article>
+          <article>
+            <h3>Capture</h3>
+            <p>A website and forms that turn attention into actual inquiries.</p>
+          </article>
+          <article>
+            <h3>Respond</h3>
+            <p>Calls and routing that keep new opportunities from slipping away.</p>
+          </article>
+          <article>
+            <h3>Remember</h3>
+            <p>CRM automation that keeps every contact, status and follow-up visible.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="calculator-section dark-section" id="calculator">
+        <div class="container calculator-intro">
+          <div>
+            <p class="eyebrow">Package calculator</p>
+            <h2>Estimate your Neo Project package.</h2>
+          </div>
+          <p>Choose the business outcomes you need. This is a directional estimate for monthly services, monthly platform subscriptions and implementation.</p>
+        </div>
+
+        <div class="container calculator-shell">
+          <div class="config-column">
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow violet">01 / Business size</p>
+                  <h3>Tell us the operating scale</h3>
+                </div>
+                <span class="pill">SMB 0-200</span>
+              </div>
+              <div class="size-grid">
+                <label class="slider-field">
+                  <span>Team size</span>
+                  <strong id="teamSizeValue">18</strong>
+                  <input id="teamSize" type="range" min="0" max="200" value="18">
+                </label>
+                <label class="number-field">
+                  <span>CRM users</span>
+                  <input id="crmUsers" type="number" min="0" max="200" value="6">
+                </label>
+                <label class="number-field">
+                  <span>Call users</span>
+                  <input id="callUsers" type="number" min="0" max="200" value="3">
+                </label>
+                <label class="number-field">
+                  <span>Phone numbers</span>
+                  <input id="phoneNumbers" type="number" min="0" max="80" value="1">
+                </label>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow violet">02 / Modules</p>
+                  <h3>What should the package include?</h3>
+                </div>
+              </div>
+              <div class="module-grid">
+                <label class="module-card selected" data-module-card="marketing">
+                  <input id="marketingEnabled" type="checkbox" checked>
+                  <span class="toggle-ui" aria-hidden="true"></span>
+                  <span class="module-title">Lead generation</span>
+                  <span class="module-copy">Marketing and SMM focused on bringing at least 5 qualified leads per month.</span>
+                </label>
+                <label class="module-card selected recommended" data-module-card="crm">
+                  <input id="crmEnabled" type="checkbox" checked>
+                  <span class="toggle-ui" aria-hidden="true"></span>
+                  <span class="badge">Recommended</span>
+                  <span class="module-title">Client automation</span>
+                  <span class="module-copy">A CRM fully adapted to your process for fast response and clean client history.</span>
+                </label>
+                <label class="module-card selected" data-module-card="calls">
+                  <input id="callsEnabled" type="checkbox" checked>
+                  <span class="toggle-ui" aria-hidden="true"></span>
+                  <span class="module-title">Calls</span>
+                  <span class="module-copy">Call intake, routing and tracking so your team does not miss new clients.</span>
+                </label>
+                <label class="module-card selected" data-module-card="website">
+                  <input id="websiteEnabled" type="checkbox" checked>
+                  <span class="toggle-ui" aria-hidden="true"></span>
+                  <span class="module-title">Website</span>
+                  <span class="module-copy">A credible front door where people find you, understand you and contact you.</span>
+                </label>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow violet">03 / Platform settings</p>
+                  <h3>Keep it simple</h3>
+                </div>
+              </div>
+              <div class="settings-grid">
+                <article class="setting-card">
+                  <h4>Client automation</h4>
+                  <p>monday CRM Pro, configured around your stages, team roles and follow-up rhythm.</p>
+                  <label class="switch-row">
+                    <span>Import my existing customer data</span>
+                    <input id="importData" type="checkbox">
+                  </label>
+                  <div class="metric-row">
+                    <span>Minimum seats</span>
+                    <strong>3</strong>
+                  </div>
+                </article>
+                <article class="setting-card">
+                  <h4>Calls</h4>
+                  <p>CloudTalk setup for answering, routing and keeping call context connected to clients.</p>
+                  <label class="switch-row">
+                    <span>Move my current phone number</span>
+                    <input id="moveNumber" type="checkbox">
+                  </label>
+                  <div class="metric-row">
+                    <span>US number</span>
+                    <strong>$7/mo</strong>
+                  </div>
+                </article>
+                <article class="setting-card">
+                  <h4>Website</h4>
+                  <p>A focused website with a clear offer, contact path, hosting support and CRM handoff.</p>
+                  <label class="switch-row">
+                    <span>I need a domain</span>
+                    <input id="needDomain" type="checkbox" checked>
+                  </label>
+                  <div class="metric-row">
+                    <span>Website type</span>
+                    <strong id="websiteType">CRM + calls</strong>
+                  </div>
+                </article>
+              </div>
+            </section>
+          </div>
+
+          <aside class="estimate-panel" aria-labelledby="estimateTitle">
+            <img src="../Визуал/Референсы/assets/work-architecture.png" alt="">
+            <div class="estimate-card">
+              <p class="eyebrow">Live estimate</p>
+              <h3 id="estimateTitle">Package estimate</h3>
+              <div id="quoteBadge" class="quote-badge hidden">Custom quote recommended</div>
+              <dl class="totals">
+                <div class="grand">
+                  <dt>Total monthly estimate</dt>
+                  <dd id="totalMonthly">$0</dd>
+                </div>
+                <div>
+                  <dt>Neo services / month</dt>
+                  <dd id="serviceMonthly">$0</dd>
+                </div>
+                <div>
+                  <dt>Platform subscriptions / month</dt>
+                  <dd id="subscriptionMonthly">$0</dd>
+                </div>
+                <div>
+                  <dt>Implementation estimate</dt>
+                  <dd id="setupEstimate">$0</dd>
+                </div>
+              </dl>
+              <div class="summary-list">
+                <h4>Included outcomes</h4>
+                <ul id="includedOutcomes"></ul>
+              </div>
+              <p class="disclaimer">Final pricing depends on scope, ad budget, integrations, creative volume and selected platforms.</p>
+              <a class="solid-button" id="quoteLink" href="mailto:hello@neo-project.com?subject=Neo%20Project%20estimate">Get an exact quote</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+      const byId = id => document.getElementById(id);
+      const numberValue = (id, fallback = 0) => {
+        const value = Number(byId(id).value);
+        return Number.isFinite(value) ? Math.max(0, value) : fallback;
+      };
+
+      const pricing = {
+        marketingService: 1500,
+        crmService: 420,
+        callsService: 260,
+        websiteService: 180,
+        crmSeat: 28,
+        callSeat: 29,
+        phoneNumber: 7.0782,
+        crmSetupBase: 650,
+        callsSetupBase: 420,
+        websiteSetup: 900,
+        marketingSetup: 500,
+        dataImport: 400,
+        numberMove: 120,
+        domainMonthly: 1.7
+      };
+
+      function moduleEnabled(name) {
+        return byId(`${name}Enabled`).checked;
+      }
+
+      function calculate() {
+        const teamSize = numberValue("teamSize");
+        const crmUsers = numberValue("crmUsers");
+        const callUsers = numberValue("callUsers");
+        const phoneNumbers = numberValue("phoneNumbers");
+        const marketing = moduleEnabled("marketing");
+        const crm = moduleEnabled("crm");
+        const calls = moduleEnabled("calls");
+        const website = moduleEnabled("website");
+        const importData = byId("importData").checked;
+        const moveNumber = byId("moveNumber").checked;
+        const needDomain = byId("needDomain").checked;
+
+        const leadMultiplier = teamSize >= 80 ? 1.8 : teamSize >= 35 ? 1.35 : 1;
+        const servicesMonthly =
+          (marketing ? pricing.marketingService * leadMultiplier : 0) +
+          (crm ? pricing.crmService : 0) +
+          (calls ? pricing.callsService : 0) +
+          (website ? pricing.websiteService : 0);
+
+        const crmSeats = crm ? Math.max(crmUsers, 3) : 0;
+        const callSeats = calls ? Math.max(callUsers, 1) : 0;
+        const subscriptionsMonthly =
+          crmSeats * pricing.crmSeat +
+          callSeats * pricing.callSeat +
+          (calls ? phoneNumbers * pricing.phoneNumber : 0) +
+          (website && needDomain ? pricing.domainMonthly : 0);
+
+        const setup =
+          (marketing ? pricing.marketingSetup : 0) +
+          (crm ? pricing.crmSetupBase + crmUsers * 35 + (importData ? pricing.dataImport : 0) : 0) +
+          (calls ? pricing.callsSetupBase + callUsers * 25 + phoneNumbers * 35 + (moveNumber ? pricing.numberMove : 0) : 0) +
+          (website ? pricing.websiteSetup : 0);
+
+        return {
+          teamSize,
+          crmUsers,
+          callUsers,
+          phoneNumbers,
+          marketing,
+          crm,
+          calls,
+          website,
+          needDomain,
+          importData,
+          moveNumber,
+          servicesMonthly,
+          subscriptionsMonthly,
+          totalMonthly: servicesMonthly + subscriptionsMonthly,
+          setup,
+          customQuote: teamSize >= 100 || crmUsers >= 40 || phoneNumbers >= 10
+        };
+      }
+
+      function updateCards() {
+        ["marketing", "crm", "calls", "website"].forEach(name => {
+          document.querySelector(`[data-module-card="${name}"]`).classList.toggle("selected", moduleEnabled(name));
+        });
+      }
+
+      function render() {
+        byId("teamSizeValue").textContent = byId("teamSize").value;
+        const result = calculate();
+        updateCards();
+        byId("websiteType").textContent = result.calls ? "CRM + calls" : "CRM only";
+        byId("totalMonthly").textContent = money.format(result.totalMonthly);
+        byId("serviceMonthly").textContent = money.format(result.servicesMonthly);
+        byId("subscriptionMonthly").textContent = money.format(result.subscriptionsMonthly);
+        byId("setupEstimate").textContent = money.format(result.setup);
+        byId("quoteBadge").classList.toggle("hidden", !result.customQuote);
+
+        const outcomes = [
+          result.marketing && "Lead generation: steady demand starting from 5 qualified leads/month",
+          result.crm && `Client automation: ${Math.max(result.crmUsers, 3)} CRM seats`,
+          result.calls && `Calls: ${Math.max(result.callUsers, 1)} users and ${result.phoneNumbers} phone number${result.phoneNumbers === 1 ? "" : "s"}`,
+          result.website && `Website: front door, forms and ${result.needDomain ? "new domain" : "existing domain"}`
+        ].filter(Boolean);
+
+        byId("includedOutcomes").innerHTML = outcomes.length
+          ? outcomes.map(item => `<li>${item}</li>`).join("")
+          : "<li>Select at least one module to build your package.</li>";
+
+        const body = encodeURIComponent([
+          "Hi Neo Project team,",
+          "",
+          "I would like an exact quote for this package:",
+          `Total monthly estimate: ${money.format(result.totalMonthly)}`,
+          `Neo services / month: ${money.format(result.servicesMonthly)}`,
+          `Platform subscriptions / month: ${money.format(result.subscriptionsMonthly)}`,
+          `Implementation estimate: ${money.format(result.setup)}`,
+          "",
+          outcomes.join("\\n")
+        ].join("\\n"));
+        byId("quoteLink").href = `mailto:hello@neo-project.com?subject=Neo%20Project%20estimate&body=${body}`;
+      }
+
+      document.addEventListener("input", event => {
+        if (event.target.matches("input")) render();
+      });
+
+      document.addEventListener("change", event => {
+        if (event.target.matches("input")) render();
+      });
+
+      render();
+    </script>
+  </body>
+</html>
